@@ -397,13 +397,12 @@
   --ft-muted: #a39a8c;
   --ft-sand: #d9c7a7;
   --ft-line: #ffffff1a;
-
-  padding: 5rem max(1.5rem, (100% - var(--content-width)) / 2) 2rem;
   color: var(--ft-muted);
   background: var(--ft-bg);
 }
 
 #footer .footer-grid {
+  padding: 5rem max(1.5rem, (100% - var(--content-width)) / 2) 2rem;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 3rem;
@@ -505,6 +504,4 @@
     grid-template-columns: 1fr;
   }
 }
-
-
 
