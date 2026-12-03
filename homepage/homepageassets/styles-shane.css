@@ -105,22 +105,80 @@
 /* WHY THIS BOOK */
 
 #why_this_book {
-  width: min(var(--content-width), calc(100% - 3rem));
-  margin-inline: auto;
-  padding: 4rem 0;
+  --wtb-bg: #f7f4ef;
+  --wtb-card: #ffffff;
+  --wtb-text: #1c1a17;
+  --wtb-muted: #6f675c;
+  --wtb-sand: #d9c7a7;
+
+  padding: 6rem max(1.5rem, (100% - var(--content-width)) / 2);
+  color: var(--wtb-muted);
+  background: var(--wtb-bg);
   text-align: center;
 }
 
 #why_this_book h2 {
-  font-size: 2rem;
-  font-style: italic;
+  margin: 0;
+  color: var(--wtb-text);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
 }
 
+#why_this_book h2 span {
+  display: block;
+  color: var(--wtb-muted);
+}
+
+/* keyword pills */
+#why_this_book .keywords {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 2.5rem 0 4rem;
+  padding: 0;
+  list-style: none;
+}
+
+#why_this_book .keywords li {
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--wtb-sand);
+  border-radius: 999px;
+  color: var(--wtb-text);
+  font-weight: 600;
+}
+
+#why_this_book .keywords li::before {
+  content: "✓ ";
+  color: #a08660;
+}
+
+/* feature cards */
 #why_this_book .features {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1rem 2rem;
+  gap: 1.5rem;
   text-align: left;
+}
+
+#why_this_book .card {
+  padding: 1.75rem;
+  border-radius: 12px;
+  background: var(--wtb-card);
+  box-shadow: 0 1px 3px #0000000d, 0 10px 30px #0000000f;
+}
+
+#why_this_book .card h3 {
+  margin: 0 0 0.5rem;
+  color: var(--wtb-text);
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+
+#why_this_book .card p {
+  margin: 0;
 }
 
 @media (max-width: 700px) {
@@ -132,34 +190,101 @@
 /* BOOK PREVIEW */
 
 #book_preview {
-  width: min(var(--content-width), calc(100% - 3rem));
-  margin-inline: auto;
-  padding: 4rem 0;
+  --bp-bg: #ffffff;
+  --bp-card: #f7f4ef;
+  --bp-text: #1c1a17;
+  --bp-muted: #6f675c;
+  --bp-sand: #d9c7a7;
+
+  padding: 6rem max(1.5rem, (100% - var(--content-width)) / 2);
+  color: var(--bp-muted);
+  background: var(--bp-bg);
   text-align: center;
 }
 
-#book_preview h2,
-#book_preview h3 {
+#book_preview h2 {
+  margin: 0 0 3.5rem;
+  color: var(--bp-text);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+/* two book cards */
+#book_preview .books {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+#book_preview .book {
+  padding: 3rem 2rem 2rem;
+  border-radius: 16px;
+  background: var(--bp-card);
+}
+
+#book_preview .book img {
+  width: min(100%, 15rem);
+  aspect-ratio: 300 / 462;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 20px 40px #0003;
+}
+
+#book_preview .label {
+  margin: 2rem 0 0.25rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
 #book_preview h3 {
-  font-size: 1.2rem;
-  font-weight: normal;
+  margin: 0;
+  color: var(--bp-text);
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
 }
 
-#book_preview .books {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+#book_preview .links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin: 1.5rem 0 0;
 }
 
-#book_preview .book {
-  border: 1px solid var(--border);
-  padding: 1rem;
+#book_preview .links a {
+  color: var(--bp-text);
+  font-size: 0.95rem;
 }
 
-#book_preview .book img {
-  max-width: 100%;
+/* pill buttons */
+#book_preview .btn {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  background: var(--bp-text);
+  color: #fff !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#book_preview .btn.primary {
+  background: var(--bp-sand);
+  color: var(--bp-text) !important;
+}
+
+/* bottom call to action */
+#book_preview .cta {
+  margin-top: 4rem;
+}
+
+#book_preview .cta p {
+  margin: 0 0 1rem;
+  color: var(--bp-text);
+  font-size: 1.3rem;
 }
 
 @media (max-width: 700px) {
@@ -171,29 +296,215 @@
 /* VIDEO EXPLAINER */
 
 #video_explainer {
-  width: min(var(--content-width), calc(100% - 3rem));
-  margin-inline: auto;
-  padding: 4rem 0;
+  --ve-bg: #f7f4ef;
+  --ve-text: #1c1a17;
+  --ve-muted: #6f675c;
+  --ve-sand: #d9c7a7;
+
+  padding: 6rem max(1.5rem, (100% - var(--content-width)) / 2);
+  color: var(--ve-muted);
+  background: var(--ve-bg);
   text-align: center;
 }
 
-#video_explainer h2,
-#video_explainer h3 {
+#video_explainer h2 {
+  margin: 0 0 3rem;
+  color: var(--ve-text);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+/* video thumbnails with a play button */
+#video_explainer .video {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px #0000000d, 0 20px 40px #0000001f;
+}
+
+#video_explainer .video img,
+#video_explainer iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 0;
+}
+
+#video_explainer .video::after {
+  content: "▶";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: #fffffff2;
+  color: var(--ve-text);
+  font-size: 1.5rem;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 10px 30px #0003;
+}
+
+#video_explainer .featured {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+/* second video: text on the left, video on the right */
+#video_explainer .author {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  max-width: 52rem;
+  margin: 5rem auto 0;
+  text-align: left;
+}
+
+#video_explainer .label {
+  margin: 0 0 0.25rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
 #video_explainer h3 {
-  font-size: 1.2rem;
-  font-weight: normal;
+  margin: 0;
+  color: var(--ve-text);
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
-#video_explainer img,
-#video_explainer iframe {
-  width: min(100%, 40rem);
-  aspect-ratio: 16 / 9;
+@media (max-width: 700px) {
+  #video_explainer .author {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
 }
 
+/* HOMEPAGE FOOTER */
 
+#footer {
+  --ft-bg: #1c1a17;
+  --ft-text: #e9e3d8;
+  --ft-muted: #a39a8c;
+  --ft-sand: #d9c7a7;
+  --ft-line: #ffffff1a;
+
+  padding: 5rem max(1.5rem, (100% - var(--content-width)) / 2) 2rem;
+  color: var(--ft-muted);
+  background: var(--ft-bg);
+}
+
+#footer .footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem;
+}
+
+#footer h2 {
+  margin: 0 0 1rem;
+  color: var(--ft-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+#footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 2;
+}
+
+#footer a {
+  color: var(--ft-muted);
+  text-decoration: none;
+}
+
+#footer a:hover {
+  color: var(--ft-sand);
+}
+
+#footer i {
+  margin-right: 0.5rem;
+  opacity: 0.6;
+}
+
+#footer .textbooks {
+  margin-top: 2.5rem;
+}
+
+/* feedback form */
+#footer p {
+  margin: 0 0 1rem;
+}
+
+#footer form {
+  display: grid;
+  gap: 0.6rem;
+}
+
+#footer input,
+#footer textarea {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--ft-line);
+  border-radius: 8px;
+  background: #ffffff0d;
+  color: var(--ft-text);
+  font: inherit;
+}
+
+#footer input::placeholder,
+#footer textarea::placeholder {
+  color: var(--ft-muted);
+}
+
+#footer input:focus,
+#footer textarea:focus {
+  outline: none;
+  border-color: var(--ft-sand);
+}
+
+#footer textarea {
+  height: 6rem;
+  resize: vertical;
+}
+
+#footer button {
+  justify-self: start;
+  padding: 0.6rem 1.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ft-sand);
+  color: var(--ft-bg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#footer .copyright {
+  margin: 4rem 0 0;
+  padding-top: 2rem;
+  border-top: 1px solid var(--ft-line);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* CHANGES FOR MOBILE */
+@media (max-width: 700px) {
+  #footer .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
 
 
